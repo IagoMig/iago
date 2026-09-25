@@ -9,7 +9,6 @@ export const About: React.FC = () => {
       {/* Intense Metallic Plate - Compact & Dense */}
       <div className="intense-metallic-plate p-6 sm:p-8 lg:p-10">
         <div className="relative z-10">
-          {/* Top Header: Monumental Name, Age & City */}
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
             <h3 className="text-3xl sm:text-5xl font-black uppercase tracking-tight select-none">
               <span className="metallic-text drop-shadow-[0_4px_25px_rgba(255,255,255,0.18)]">
@@ -24,7 +23,7 @@ export const About: React.FC = () => {
             </div>
           </div>
 
-          {/* Specular Metallic Divider */}
+          <p className="about-summary">Desenvolvedor full-stack e analista de sistemas. Interfaces, aplicações web e integrações.</p>
           <div className="metallic-divider my-6 sm:my-8" />
 
           {/* Compact 2-Column Grid */}
@@ -70,7 +69,7 @@ export const About: React.FC = () => {
                 <div className="metallic-strip p-3.5 px-4 rounded-xl flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate">
-                      PROJETOS EXTERNOS
+                      NextDev
                     </h4>
                     <span className="text-xs font-mono text-neutral-400 block">
                       Engenharia & Soluções Web
@@ -127,3 +126,6 @@ export const About: React.FC = () => {
     </section>
   );
 };
+
+
+

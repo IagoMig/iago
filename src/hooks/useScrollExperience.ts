@@ -5,18 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollRefs {
-  heroRef: React.RefObject<HTMLDivElement | null>;
-  heroContentRef: React.RefObject<HTMLDivElement | null>;
-  heroStarsRef: React.RefObject<HTMLDivElement | null>;
   selectedWorkRef: React.RefObject<HTMLDivElement | null>;
   capabilitiesRef: React.RefObject<HTMLDivElement | null>;
   capabilitiesCardsRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export const useScrollExperience = ({
-  heroRef,
-  heroContentRef,
-  heroStarsRef,
   selectedWorkRef,
   capabilitiesRef,
   capabilitiesCardsRef,
@@ -32,40 +26,6 @@ export const useScrollExperience = ({
 
     // DESKTOP EXPERIENCE: >= 1024px
     mm.add('(min-width: 1024px)', () => {
-      // 1. HERO PINNED & SLIDE TRANSITION TO PROJECTS
-      if (heroRef.current && heroContentRef.current && selectedWorkRef.current) {
-        const heroTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: '+=80%',
-            pin: true,
-            scrub: 0.8,
-            anticipatePin: 1,
-          },
-        });
-
-        heroTl.to(heroContentRef.current, {
-          scale: 0.92,
-          opacity: 0.15,
-          y: -40,
-          ease: 'power2.inOut',
-        });
-
-        if (heroStarsRef.current) {
-          heroTl.to(
-            heroStarsRef.current,
-            {
-              scale: 1.25,
-              y: -50,
-              opacity: 0.4,
-              ease: 'power1.inOut',
-            },
-            '<'
-          );
-        }
-      }
-
       // 2. CAPABILITIES: Z-DEPTH ENTRANCE (scale + opacity + y)
       if (capabilitiesRef.current && capabilitiesCardsRef.current) {
         const cards = capabilitiesCardsRef.current.querySelectorAll('.capability-card');
@@ -99,11 +59,9 @@ export const useScrollExperience = ({
       mm.revert(); // Strict cleanup on unmount
     };
   }, [
-    heroRef,
-    heroContentRef,
-    heroStarsRef,
-    selectedWorkRef,
+          selectedWorkRef,
     capabilitiesRef,
     capabilitiesCardsRef,
   ]);
 };
+

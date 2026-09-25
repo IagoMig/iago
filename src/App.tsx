@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { Navbar } from './components/sections/Navbar';
 import { Hero } from './components/sections/Hero';
 import { SelectedWork } from './components/sections/SelectedWork';
@@ -9,57 +9,29 @@ import { Footer } from './components/sections/Footer';
 import { CyberSigilBackdrop } from './components/background/CyberSigilBackdrop';
 import { useScrollExperience } from './hooks/useScrollExperience';
 
-export const App: React.FC = () => {
-  // Refs for GSAP ScrollTrigger orchestration
-  const heroRef = useRef<HTMLDivElement | null>(null);
-  const heroContentRef = useRef<HTMLDivElement | null>(null);
-  const heroStarsRef = useRef<HTMLDivElement | null>(null);
+export const App = () => {
   const selectedWorkRef = useRef<HTMLDivElement | null>(null);
   const capabilitiesRef = useRef<HTMLDivElement | null>(null);
   const capabilitiesCardsRef = useRef<HTMLDivElement | null>(null);
 
-  // Initialize GSAP scroll animations
-  useScrollExperience({
-    heroRef,
-    heroContentRef,
-    heroStarsRef,
-    selectedWorkRef,
-    capabilitiesRef,
-    capabilitiesCardsRef,
-  });
+  useScrollExperience({ selectedWorkRef, capabilitiesRef, capabilitiesCardsRef });
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black overflow-x-hidden">
-      {/* Subtle Chrome / Liquid Metal / Cyber-Sigilism Background Accents */}
+    <div className="relative min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black overflow-x-clip">
       <CyberSigilBackdrop />
-
-      {/* Floating Header */}
       <Navbar />
-
-      {/* Main Content Sections */}
       <main className="relative z-10">
-        <Hero
-          heroRef={heroRef}
-          contentRef={heroContentRef}
-          starsRef={heroStarsRef}
-        />
-
+        <Hero />
         <SelectedWork sectionRef={selectedWorkRef} />
-
-        <Capabilities
-          sectionRef={capabilitiesRef}
-          cardsContainerRef={capabilitiesCardsRef}
-        />
-
+        <Capabilities sectionRef={capabilitiesRef} cardsContainerRef={capabilitiesCardsRef} />
         <About />
-
         <Contact />
       </main>
-
-      {/* Monumental Footer */}
       <Footer />
     </div>
   );
 };
 
 export default App;
+
+

@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
     bottomMeta: 'SISTEMA SAAS · 2026',
     githubUrl: 'https://github.com/IagoMig/arkon-platform',
     stack: ['React', 'TypeScript', 'Supabase', 'Tailwind'],
-    description: 'Landing page e sistema completo de gestão da obra por admin, visualização de etapas e geração de relatórios técnicos para clientes.',
+    description: 'Gestão de obras, acompanhamento de etapas e relatórios para clientes.',
     pillars: [
       {
         number: '01',
@@ -65,7 +65,7 @@ export const PROJECTS: Project[] = [
     bottomMeta: 'FINTECH ERP · 2026',
     githubUrl: 'https://github.com/IagoMig/LunarisGest',
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    description: 'ERP de gestão financeira robusta com conciliação automatizada e integrações bancárias diretas com Grafeno e Vortx.',
+    description: 'Gestão financeira com conciliação e integrações bancárias.',
     pillars: [
       {
         number: '01',
@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
     bottomMeta: 'NO-CODE CMS · 2026',
     githubUrl: 'https://github.com/IagoMig/BullPrime-Premium',
     stack: ['React', 'TypeScript', 'Tailwind', 'Supabase'],
-    description: 'Website com painel admin completo para modificação 100% sem código, garantindo autonomia total para a empresa alterar o que desejar.',
+    description: 'Site com painel para editar conteúdo sem código.',
     pillars: [
       {
         number: '01',
@@ -108,37 +108,6 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-  {
-    id: 'clinica-perfeita',
-    name: 'CLÍNICA PERFEITA',
-    category: 'HEALTHCARE DIGITAL EXPERIENCE',
-    type: 'Landing Page & Web',
-    year: '2026',
-    tag: 'EXPERIENCE / 2026',
-    statusText: 'LANDING PAGE',
-    bottomMeta: 'LANDING PAGE · 2026',
-    githubUrl: 'https://github.com/IagoMig/clinica-perfeita',
-    stack: ['React', 'TypeScript', 'Tailwind'],
-    description: 'Landing page focada em autoridade clínica, carregamento instantâneo e fluxo otimizado de agendamento de pacientes.',
-    pillars: [
-      {
-        number: '01',
-        label: 'CONVERSÃO',
-        title: 'Landing Page de Alta Fidelidade',
-        description: 'Apresentação institucional refinada com rotas claras para canais diretos de atendimento e agendamento.',
-      },
-      {
-        number: '02',
-        label: 'PERFORMANCE',
-        title: 'Carregamento Instantâneo',
-        description: 'Componentização modular em React focada em Core Web Vitals, resposta tátil rápida e zero travamento.',
-      },
-      {
-        number: '03',
-        label: 'RESPONSIVIDADE',
-        title: 'Design Mobile-First',
-        description: 'Experiência adaptada para dispositivos móveis com ergonomia de polegar e legibilidade sem atritos.',
-      },
-    ],
-  },
 ];
+
+
