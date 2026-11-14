@@ -1,131 +1,99 @@
 import React from 'react';
+import { LiquidReveal } from '../ui/LiquidReveal';
 
 export const About: React.FC = () => {
   return (
-    <section
-      id="about"
-      className="relative z-20 py-12 sm:py-16 px-6 sm:px-12 max-w-7xl mx-auto"
-    >
-      {/* Intense Metallic Plate - Compact & Dense */}
-      <div className="intense-metallic-plate p-6 sm:p-8 lg:p-10">
-        <div className="relative z-10">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
-            <h3 className="text-3xl sm:text-5xl font-black uppercase tracking-tight select-none">
-              <span className="metallic-text drop-shadow-[0_4px_25px_rgba(255,255,255,0.18)]">
-                IAGO OLIVEIRA
-              </span>
-            </h3>
+    <section id="about" className="relative overflow-hidden py-20 sm:py-28 px-6 sm:px-12 max-w-5xl mx-auto">
+      {/* Background Kanji: 機 (Ki - Automation / Mechanism) */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none select-none z-0 pr-2 sm:pr-8" aria-hidden="true">
+        <span className="kanji-bg text-[16rem] sm:text-[24rem] block">機</span>
+      </div>
 
-            <div className="flex items-center gap-3 text-xs font-mono tracking-widest uppercase">
-              <span className="metallic-text-silver font-bold">21 ANOS</span>
-              <span className="text-neutral-600">/</span>
-              <span className="text-neutral-300">TAUBATÉ - SP</span>
-            </div>
-          </div>
+      <div className="relative z-10">
+        <LiquidReveal>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F4F4F5] mb-12">
+            Sobre
+          </h2>
+        </LiquidReveal>
 
-          <p className="about-summary">Desenvolvedor full-stack e analista de sistemas. Interfaces, aplicações web e integrações.</p>
-          <div className="metallic-divider my-6 sm:my-8" />
-
-          {/* Compact 2-Column Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-            {/* Left: Atuação (Span 7) */}
-            <div className="lg:col-span-7 space-y-3">
-              <span className="text-[11px] font-mono metallic-text-silver uppercase tracking-widest font-semibold block mb-2">
-                ATUAÇÃO ATUAL
-              </span>
-
-              <div className="space-y-2.5">
-                {/* Role 1 */}
-                <div className="metallic-strip p-3.5 px-4 rounded-xl flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate">
-                      GESTAMP TAUBATÉ
-                    </h4>
-                    <span className="text-xs font-mono text-neutral-400 block">
-                      Analista de Sistemas
-                    </span>
-                  </div>
-                  <span className="metallic-pill px-3 py-0.5 rounded-full text-[11px] font-mono text-neutral-200 shrink-0 font-medium">
-                    Atual
-                  </span>
-                </div>
-
-                {/* Role 2 */}
-                <div className="metallic-strip p-3.5 px-4 rounded-xl flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate">
-                      EG MÍDIA DIGITAL
-                    </h4>
-                    <span className="text-xs font-mono text-neutral-400 block">
-                      Desenvolvedor Full-Stack
-                    </span>
-                  </div>
-                  <span className="metallic-pill px-3 py-0.5 rounded-full text-[11px] font-mono text-neutral-200 shrink-0 font-medium">
-                    Atual
-                  </span>
-                </div>
-
-                {/* Role 3 */}
-                <div className="metallic-strip p-3.5 px-4 rounded-xl flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate">
-                      NextDev
-                    </h4>
-                    <span className="text-xs font-mono text-neutral-400 block">
-                      Engenharia & Soluções Web
-                    </span>
-                  </div>
-                  <span className="metallic-pill px-3 py-0.5 rounded-full text-[11px] font-mono text-neutral-200 shrink-0 font-medium">
-                    Atual
-                  </span>
-                </div>
+        <LiquidReveal>
+          <div className="space-y-12">
+            {/* Bio Header */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#F4F4F5] tracking-tight">
+                  Iago Oliveira
+                </h3>
+                <span className="text-xs font-mono text-zinc-400">
+                  21 anos · Taubaté, SP
+                </span>
               </div>
+              <p className="text-base text-zinc-400 leading-relaxed max-w-2xl font-normal">
+                Desenvolvedor full-stack e analista de sistemas. Focado na criação de aplicações web, APIs e automações industriais integradas a sistemas legados.
+              </p>
             </div>
 
-            {/* Right: Certificações (Span 5) */}
-            <div className="lg:col-span-5 space-y-3">
-              <span className="text-[11px] font-mono metallic-text-silver uppercase tracking-widest font-semibold block mb-2">
-                CERTIFICAÇÕES & FORMAÇÃO
-              </span>
+            {/* 2-Column Clean Lists with thin 1px dividers */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14 pt-8 border-t border-[#27272A]">
+              {/* Experiência */}
+              <div>
+                <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-6 font-semibold">
+                  Experiência
+                </h4>
+                <ul className="divide-y divide-[#27272A]">
+                  <li className="py-4 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                    <div>
+                      <h5 className="text-sm font-medium text-[#F4F4F5]">Gestamp Taubaté</h5>
+                      <p className="text-xs text-zinc-400 mt-0.5">Analista de Sistemas</p>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400 shrink-0">Atual</span>
+                  </li>
 
-              <div className="space-y-2.5">
-                {/* Cert 1 */}
-                <div className="metallic-strip p-3.5 px-4 rounded-xl flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate">
-                      DESENVOLVIMENTO DE SISTEMAS
-                    </h4>
-                    <span className="text-xs font-mono text-neutral-400 block">
-                      ETEC
-                    </span>
-                  </div>
-                  <span className="metallic-pill px-3 py-0.5 rounded-full text-[11px] font-mono text-neutral-200 shrink-0 font-medium">
-                    Concluído
-                  </span>
-                </div>
+                  <li className="py-4 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                    <div>
+                      <h5 className="text-sm font-medium text-[#F4F4F5]">EG Mídia Digital</h5>
+                      <p className="text-xs text-zinc-400 mt-0.5">Desenvolvedor Full-Stack</p>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400 shrink-0">Atual</span>
+                  </li>
 
-                {/* Cert 2 */}
-                <div className="metallic-strip p-3.5 px-4 rounded-xl flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-bold text-white uppercase tracking-tight truncate">
-                      DEVOPS
-                    </h4>
-                    <span className="text-xs font-mono text-neutral-400 block">
-                      Anhanguera
-                    </span>
-                  </div>
-                  <span className="metallic-pill px-3 py-0.5 rounded-full text-[11px] font-mono text-neutral-200 shrink-0 font-medium">
-                    Cursando
-                  </span>
-                </div>
+                  <li className="py-4 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                    <div>
+                      <h5 className="text-sm font-medium text-[#F4F4F5]">NextDev</h5>
+                      <p className="text-xs text-zinc-400 mt-0.5">Engenharia Web</p>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400 shrink-0">Atual</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Formação */}
+              <div>
+                <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-6 font-semibold">
+                  Formação
+                </h4>
+                <ul className="divide-y divide-[#27272A]">
+                  <li className="py-4 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                    <div>
+                      <h5 className="text-sm font-medium text-[#F4F4F5]">Desenvolvimento de Sistemas</h5>
+                      <p className="text-xs text-zinc-400 mt-0.5">ETEC</p>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400 shrink-0">Concluído</span>
+                  </li>
+
+                  <li className="py-4 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                    <div>
+                      <h5 className="text-sm font-medium text-[#F4F4F5]">DevOps</h5>
+                      <p className="text-xs text-zinc-400 mt-0.5">Anhanguera</p>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400 shrink-0">Cursando</span>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
-        </div>
+        </LiquidReveal>
       </div>
     </section>
   );
 };
-
-
-

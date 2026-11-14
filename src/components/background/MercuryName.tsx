@@ -29,7 +29,7 @@ float letters(vec2 p) {
       + glyphDistance(p + vec2(0., e)) + glyphDistance(p - vec2(0., e))) * .125;
   d += (glyphDistance(p + vec2(e, e)) + glyphDistance(p - vec2(e, e))
       + glyphDistance(p + vec2(e, -e)) + glyphDistance(p + vec2(-e, e))) * .0625;
-  return d - .55;
+  return d - .15;
 }
 float field(vec2 p) {
   vec2 center = p - vec2(420., 210.);
@@ -64,21 +64,9 @@ void main() {
   float aa = max(.16, 840. / resolution.x * .8);
   float alpha = 1. - smoothstep(-aa, aa, d);
   if (alpha < .001) { color = vec4(0.); return; }
-  float e = 2.;
-  vec3 normal = normalize(vec3((surface(p - vec2(e, 0.)) - surface(p + vec2(e, 0.))) / (2. * e),
-                              (surface(p - vec2(0., e)) - surface(p + vec2(0., e))) / (2. * e), 1.));
-  vec3 reflected = reflect(vec3(0., 0., -1.), normal);
-  float bend = sin(p.x * .009 + time * .24) * .19;
-  float band = reflected.y * .72 + p.y / 420. * .65 + bend;
-  float broad = exp(-pow((band - .32) / .20, 2.));
-  float strip = exp(-pow((band + .20) / .048, 2.));
-  float lower = exp(-pow((band - .86) / .095, 2.));
-  float dark = exp(-pow((band - .59) / .085, 2.));
-  float edge = pow(1. - max(normal.z, 0.), 2.);
-  float silver = .19 + broad * .62 + strip * .78 + lower * .5 - dark * .14 + edge * .46;
-  float glint = pow(max(0., dot(normal, normalize(vec3(-.5, -.7, 1.)))), 42.);
-  vec3 chrome = vec3(.94, .97, 1.) * silver + glint * .36;
-  color = vec4(clamp(chrome, 0., 1.), alpha);
+  // Clean solid color (#F4F4F5) without metallic reflections
+  vec3 solidColor = vec3(0.957, 0.957, 0.961);
+  color = vec4(solidColor, alpha);
 }
 `;
 
@@ -93,17 +81,17 @@ function makeLettering(scale: number) {
   context.scale(scale, scale);
   context.fillStyle = '#fff';
   context.strokeStyle = '#fff';
-  context.lineWidth = 1.7;
+  context.lineWidth = 0.5;
   context.lineJoin = 'round';
-  context.filter = 'blur(3px)';
+  context.filter = 'blur(1.5px)';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
-  context.font = '180px Aporrheton';
-  context.strokeText('IAGO', WIDTH / 2, 130, 550);
-  context.fillText('IAGO', WIDTH / 2, 130, 550);
-  context.font = '132px Aporrheton';
-  context.strokeText('OLIVEIRA', WIDTH / 2, 285, 750);
-  context.fillText('OLIVEIRA', WIDTH / 2, 285, 750);
+  context.font = 'italic 115px "TakashiJapan", sans-serif';
+  context.strokeText('IAGO', WIDTH / 2, 145, 520);
+  context.fillText('IAGO', WIDTH / 2, 145, 520);
+  context.font = 'italic 82px "TakashiJapan", sans-serif';
+  context.strokeText('OLIVEIRA', WIDTH / 2, 275, 680);
+  context.fillText('OLIVEIRA', WIDTH / 2, 275, 680);
   const maskPixels = context.getImageData(0, 0, width, height).data;
   const distance = new Float32Array(width * height);
   distance.fill(1e4);
@@ -230,13 +218,17 @@ export function MercuryName() {
     const lost = (event: Event) => { event.preventDefault(); cancelAnimationFrame(frame); frame = 0; delete canvas.dataset.ready; };
     // A restored context needs fresh resources; remount only this renderer.
     const restored = () => { setGeneration(value => value + 1); };
-    document.fonts.load('180px Aporrheton').then(() => {
+    const initMesh = () => {
       if (disposed) return;
       const field = makeLettering(Math.min(3, gl.getParameter(gl.MAX_TEXTURE_SIZE) / WIDTH));
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, field.width, field.height, 0, gl.RG, gl.UNSIGNED_BYTE, field.pixels);
       ready = true; resize(); progress = target; wake();
-    }).catch(() => { delete canvas.dataset.ready; });
+    };
+    Promise.race([
+      document.fonts.load('italic 115px "TakashiJapan"'),
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]).then(initMesh).catch(initMesh);
     window.addEventListener('scroll', scroll, { passive: true });
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', wake);

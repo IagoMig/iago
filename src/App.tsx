@@ -1,12 +1,10 @@
 import { useRef } from 'react';
-import { Navbar } from './components/sections/Navbar';
 import { Hero } from './components/sections/Hero';
 import { SelectedWork } from './components/sections/SelectedWork';
 import { Capabilities } from './components/sections/Capabilities';
 import { About } from './components/sections/About';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/sections/Footer';
-import { CyberSigilBackdrop } from './components/background/CyberSigilBackdrop';
 import { useScrollExperience } from './hooks/useScrollExperience';
 
 export const App = () => {
@@ -17,9 +15,7 @@ export const App = () => {
   useScrollExperience({ selectedWorkRef, capabilitiesRef, capabilitiesCardsRef });
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black overflow-x-clip">
-      <CyberSigilBackdrop />
-      <Navbar />
+    <div className="relative min-h-screen bg-[#09090B] text-zinc-100 selection:bg-zinc-200 selection:text-zinc-900 overflow-x-clip">
       <main className="relative z-10">
         <Hero />
         <SelectedWork sectionRef={selectedWorkRef} />
@@ -27,11 +23,10 @@ export const App = () => {
         <About />
         <Contact />
       </main>
+
       <Footer />
     </div>
   );
 };
 
 export default App;
-
-

@@ -2,48 +2,25 @@ export interface Capability {
   id: string;
   title: string;
   description: string;
-  isFeatured?: boolean;
-  keywords: string[];
 }
 
 export const CAPABILITIES: Capability[] = [
   {
     id: 'frontend',
-    title: 'FRONTEND & UI',
-    description: 'Interfaces responsivas, componentes e animações.',
-    keywords: [
-      'DESIGN SYSTEMS',
-      'MICROINTERAÇÕES',
-      'CORE WEB VITALS',
-      'FLUID ANIMATION',
-      'RESPONSIVE UI',
-    ],
+    title: 'Frontend & Interfaces',
+    description:
+      'Desenvolvimento de interfaces web com React, TypeScript e Tailwind CSS. Foco em velocidade de carregamento, responsividade e usabilidade.',
   },
   {
     id: 'fullstack',
-    title: 'FULL-STACK',
-    description: 'Aplicações, APIs, bancos de dados e integrações.',
-    isFeatured: true,
-    keywords: [
-      'POSTGRESQL & SUPABASE',
-      'TYPESCRIPT APIS',
-      'ROW LEVEL SECURITY',
-      'INTEGRAÇÕES FINTECH',
-      'MODELAGEM RELACIONAL',
-    ],
+    title: 'Full-Stack & Integrações',
+    description:
+      'Criação de APIs, modelagem de bancos de dados PostgreSQL e integração com serviços externos e sistemas corporativos como SAP.',
   },
   {
-    id: 'architecture',
-    title: 'ARQUITETURA & DX',
-    description: 'Código organizado, manutenção e evolução de sistemas.',
-    keywords: [
-      'TIPAGEM ESTRITA',
-      'REFATORAÇÃO DE CÓDIGO',
-      'CI/CD & DEPLOYS',
-      'AUDITORIA TÉCNICA',
-      'ESCALABILIDADE',
-    ],
+    id: 'automation',
+    title: 'Automação de Processos',
+    description:
+      'Scripts e rotinas em Python para eliminar tarefas manuais lentas, geração de relatórios e sincronização de dados entre plataformas.',
   },
 ];
-
-

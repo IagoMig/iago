@@ -1,20 +1,17 @@
 import { useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollRefs {
-  selectedWorkRef: React.RefObject<HTMLDivElement | null>;
-  capabilitiesRef: React.RefObject<HTMLDivElement | null>;
-  capabilitiesCardsRef: React.RefObject<HTMLDivElement | null>;
+  selectedWorkRef?: React.RefObject<HTMLDivElement | null>;
+  capabilitiesRef?: React.RefObject<HTMLDivElement | null>;
+  capabilitiesCardsRef?: React.RefObject<HTMLDivElement | null>;
 }
 
-export const useScrollExperience = ({
-  selectedWorkRef,
-  capabilitiesRef,
-  capabilitiesCardsRef,
-}: ScrollRefs) => {
+export const useScrollExperience = ({}: ScrollRefs = {}) => {
   useEffect(() => {
     // Check for prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,46 +19,52 @@ export const useScrollExperience = ({
       return;
     }
 
-    const mm = gsap.matchMedia();
-
-    // DESKTOP EXPERIENCE: >= 1024px
-    mm.add('(min-width: 1024px)', () => {
-      // 2. CAPABILITIES: Z-DEPTH ENTRANCE (scale + opacity + y)
-      if (capabilitiesRef.current && capabilitiesCardsRef.current) {
-        const cards = capabilitiesCardsRef.current.querySelectorAll('.capability-card');
-        
-        gsap.fromTo(
-          cards,
-          {
-            scale: 0.86,
-            opacity: 0,
-            y: 70,
-          },
-          {
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            stagger: 0.18,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: capabilitiesRef.current,
-              start: 'top 75%',
-              end: 'top 35%',
-              scrub: 0.6,
-            },
-          }
-        );
-      }
+    // Initialize Lenis smooth scroll
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5,
     });
 
-    return () => {
-      mm.revert(); // Strict cleanup on unmount
-    };
-  }, [
-          selectedWorkRef,
-    capabilitiesRef,
-    capabilitiesCardsRef,
-  ]);
-};
+    // Synchronize Lenis with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
 
+    const handleTicker = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(handleTicker);
+    gsap.ticker.lagSmoothing(0);
+
+    // Smooth navigation for all internal hashtag links (#projects, #about, etc.)
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest('a');
+      if (!target) return;
+
+      const href = target.getAttribute('href');
+      if (href && href.startsWith('#') && href.length > 1) {
+        const targetElement = document.querySelector(href);
+        if (targetElement) {
+          e.preventDefault();
+          lenis.scrollTo(targetElement as HTMLElement, {
+            offset: -85,
+            duration: 1.4,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          });
+        }
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+
+    return () => {
+      document.removeEventListener('click', handleAnchorClick);
+      gsap.ticker.remove(handleTicker);
+      lenis.destroy();
+    };
+  }, []);
+};
