@@ -1,6 +1,8 @@
 import type { RefObject } from 'react';
 import { CAPABILITIES } from '../../data/capabilities';
-import { LiquidReveal } from '../ui/LiquidReveal';
+import { LiquidCard } from '../ui/LiquidCard';
+import { SuminagashiTitle } from '../ui/SuminagashiTitle';
+import { TechLogo } from '../ui/TechLogo';
 
 interface CapabilitiesProps {
   sectionRef?: RefObject<HTMLDivElement | null>;
@@ -15,26 +17,35 @@ export const Capabilities = ({ sectionRef, cardsContainerRef }: CapabilitiesProp
     </div>
 
     <div className="relative z-10">
-      <LiquidReveal>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F4F4F5] mb-12">
-          Especialidades
-        </h2>
-      </LiquidReveal>
+      <SuminagashiTitle text="Especialidades" className="mb-10" />
 
-      <div ref={cardsContainerRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {CAPABILITIES.map(cap => (
-          <LiquidReveal key={cap.id} className="h-full">
-            <article className="h-full p-6 sm:p-7 rounded-xl border border-zinc-800/80 bg-zinc-900/40 hover:border-zinc-700 transition-colors flex flex-col justify-between">
-              <div>
-                <h3 className="text-lg font-semibold text-[#F4F4F5] tracking-tight mb-3">
-                  {cap.title}
-                </h3>
-                <p className="text-sm text-zinc-400 leading-relaxed font-normal">
-                  {cap.description}
-                </p>
-              </div>
-            </article>
-          </LiquidReveal>
+      <div ref={cardsContainerRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {CAPABILITIES.map((cap) => (
+          <LiquidCard
+            key={cap.id}
+            className="h-full p-6 sm:p-7"
+          >
+            <div>
+              <h3 className="text-lg font-semibold text-[#F4F4F5] tracking-tight mb-3">
+                {cap.title}
+              </h3>
+              <p className="text-sm text-zinc-400 leading-relaxed font-normal mb-6">
+                {cap.description}
+              </p>
+            </div>
+
+            <div className="pt-4 border-t suminagashi-divider flex flex-wrap items-center gap-2">
+              {cap.techs.map((tech) => (
+                <span
+                  key={tech.key}
+                  className="suminagashi-chip inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-mono text-zinc-300"
+                >
+                  <TechLogo tech={tech.key} className="w-3.5 h-3.5 text-[#a7b1c4] shrink-0" />
+                  <span>{tech.label}</span>
+                </span>
+              ))}
+            </div>
+          </LiquidCard>
         ))}
       </div>
     </div>

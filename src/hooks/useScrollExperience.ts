@@ -13,6 +13,12 @@ interface ScrollRefs {
 
 export const useScrollExperience = ({}: ScrollRefs = {}) => {
   useEffect(() => {
+    // Always start at the top on every page load / refresh
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     // Check for prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
@@ -29,6 +35,8 @@ export const useScrollExperience = ({}: ScrollRefs = {}) => {
       wheelMultiplier: 0.95,
       touchMultiplier: 1.5,
     });
+
+    lenis.scrollTo(0, { immediate: true });
 
     // Synchronize Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);

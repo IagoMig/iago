@@ -667,10 +667,11 @@
 html, body { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .mercury-hero { position: relative; height: 250svh; background: transparent; }
-.mercury-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 40%, transparent 75%); }
+.mercury-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; padding: 24px; background: transparent; }
 .mercury-art { position: relative; width: min(100%, 1100px, calc(200svh - 96px)); aspect-ratio: 2; }
-.mercury-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 16px #0008); }
+.mercury-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72)); }
 .mercury-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: italic clamp(40px, 7vw, 90px)/1.1 'TakashiJapan', sans-serif; color: #d4d7dc; }
+.mercury-art[data-hero-shader-ready='true'] .mercury-fallback,
 .mercury-art:has(canvas[data-ready='true']) .mercury-fallback { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 640px) {
   .mercury-hero { height: 220svh; }
@@ -751,3 +752,163 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .project-card-compact .project-description { margin-bottom: 28px; }
 .project-card-compact .project-card-footer { border-top: 0; padding-top: 0; justify-content: flex-end; }
 .capability-card .capability-description { margin-bottom: 0; }
+
+/* Clean card expulsion from behind the background: briefly warps while emerging, then rests completely normal */
+.liquid-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.liquid-emerge {
+  opacity: 0;
+  transform: perspective(900px) translateZ(-120px) scale(0.84);
+  transform-origin: center center;
+  will-change: opacity, transform;
+}
+
+/* Authentic dark liquid-metal suminagashi monolith card (strictly matching the background, zero glow) */
+.liquid-surface-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: linear-gradient(
+    155deg,
+    rgba(16, 18, 24, 0.90) 0%,
+    rgba(9, 10, 13, 0.92) 48%,
+    rgba(19, 21, 28, 0.88) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 18px 38px -18px rgba(0, 0, 0, 0.90),
+    inset 0 1px 0 rgba(164, 174, 192, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.80);
+  transition:
+    background 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+/* Directional machined dark-steel hairline border (non-luminous) */
+.liquid-surface-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    138deg,
+    rgba(156, 166, 184, 0.28) 0%,
+    rgba(42, 46, 56, 0.42) 32%,
+    rgba(130, 140, 158, 0.22) 62%,
+    rgba(24, 26, 33, 0.55) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.4s ease, background 0.4s ease;
+}
+
+.suminagashi-card-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+  transition: opacity 0.45s ease;
+}
+
+.liquid-surface-card:hover::before {
+  background: linear-gradient(
+    138deg,
+    rgba(182, 192, 210, 0.38) 0%,
+    rgba(56, 62, 74, 0.45) 34%,
+    rgba(154, 164, 182, 0.32) 66%,
+    rgba(34, 38, 46, 0.55) 100%
+  );
+}
+
+.liquid-surface-card:hover .suminagashi-card-surface {
+  opacity: 0.94;
+}
+
+/* Non-luminous forged dark-chrome hairlines & chips matching the suminagashi palette */
+.suminagashi-divider {
+  border-color: rgba(112, 122, 142, 0.18);
+}
+
+.suminagashi-chip {
+  background: linear-gradient(150deg, rgba(24, 27, 35, 0.92), rgba(11, 12, 16, 0.94));
+  border: 1px solid rgba(128, 138, 158, 0.20);
+  box-shadow: inset 0 1px 0 rgba(164, 174, 192, 0.10);
+}
+
+/* Section titles using the exact Hero TakashiJapan font + WebGL suminagashi shader (no puddle) */
+.suminagashi-title-wrap {
+  position: relative;
+  display: block;
+}
+
+.suminagashi-title-stage {
+  position: relative;
+  width: min(100%, calc(clamp(3.2rem, 5.4vw, 4.5rem) * var(--title-aspect, 3.2)));
+  margin-left: -0.5rem;
+}
+
+.suminagashi-title-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
+}
+
+.suminagashi-title-fallback {
+  font-family: 'TakashiJapan', 'Shippori Mincho', serif;
+  font-style: italic;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #cfd6e3;
+}
+
+.suminagashi-title-wrap:has(canvas[data-ready='true']) .suminagashi-title-fallback {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Keep foreground completely hidden on load until the suminagashi drawing completes */
+.site-reveal-shell {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-reveal-shell[data-revealed='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-reveal-shell {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .liquid-emerge {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

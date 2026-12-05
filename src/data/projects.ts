@@ -3,6 +3,7 @@ export interface Project {
   name: string;
   techString: string;
   description: string;
+  features?: string[];
   githubUrl?: string;
 }
 
@@ -36,5 +37,18 @@ export const PROJECTS: Project[] = [
     techString: 'Node.js · TypeScript · APIs Bancárias · Cloud Storage',
     description:
       'Gerenciamento financeiro com integração aos bancos Grafeno e Vortx, salvamento automático de arquivos em nuvem e infraestrutura em servidor próprio.',
+  },
+  {
+    id: 'aplicacao-gestao-rh',
+    name: 'Aplicação de Gestão de RH',
+    techString: 'Horas Extras · Banco de Horas · Veículos · Brindes',
+    description:
+      'Aplicação corporativa para centralizar rotinas de recursos humanos e aprovações internas em um fluxo único, reunindo solicitação de horas extras, controle de banco de horas, gestão de brindes e solicitação de veículos.',
+    features: [
+      'Solicitação de horas extras',
+      'Banco de horas',
+      'Gestão de brindes',
+      'Solicitação de veículos',
+    ],
   },
 ];
