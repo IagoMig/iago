@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ensureTakashiFont, isTakashiActiveInCanvas } from '../../utils/loadTakashiFont';
 import { heroMaterialBridge, portraitMorphBridge } from './heroBridge';
 
 const LETTER_W = 840;
@@ -538,12 +539,12 @@ function makeLetteringField(scale: number) {
   ctx.filter = 'blur(1.5px)';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = 'italic 115px "TakashiJapan", sans-serif';
+  ctx.font = 'italic 400 115px "TakashiJapan", sans-serif';
   const row1Centers = measureRowGlyphCenters(ctx, 'IAGO', LETTER_W / 2, 145, 520);
   ctx.strokeText('IAGO', LETTER_W / 2, 145, 520);
   ctx.fillText('IAGO', LETTER_W / 2, 145, 520);
 
-  ctx.font = 'italic 82px "TakashiJapan", sans-serif';
+  ctx.font = 'italic 400 82px "TakashiJapan", sans-serif';
   const row2Centers = measureRowGlyphCenters(ctx, 'OLIVEIRA', LETTER_W / 2, 275, 680);
   ctx.strokeText('OLIVEIRA', LETTER_W / 2, 275, 680);
   ctx.fillText('OLIVEIRA', LETTER_W / 2, 275, 680);
@@ -1054,9 +1055,12 @@ export function LiquidMetalBackground({ onRevealReady }: LiquidMetalBackgroundPr
       }
     };
 
+    let builtWithTakashi = false;
+
     const initLetteringTexture = () => {
       if (disposed || gl.isContextLost()) return;
       try {
+        builtWithTakashi = isTakashiActiveInCanvas();
         const field = makeLetteringField(
           Math.min(2.5, gl.getParameter(gl.MAX_TEXTURE_SIZE) / LETTER_W)
         );
@@ -1085,10 +1089,17 @@ export function LiquidMetalBackground({ onRevealReady }: LiquidMetalBackgroundPr
       }
     };
 
-    Promise.race([
-      document.fonts.load('italic 115px "TakashiJapan"'),
-      new Promise((resolve) => setTimeout(resolve, 1500)),
-    ])
+    const onFontsLoadingDone = () => {
+      if (!builtWithTakashi && isTakashiActiveInCanvas()) {
+        initLetteringTexture();
+      }
+    };
+
+    if ('fonts' in document && typeof document.fonts.addEventListener === 'function') {
+      document.fonts.addEventListener('loadingdone', onFontsLoadingDone);
+    }
+
+    void ensureTakashiFont()
       .then(initLetteringTexture)
       .catch(initLetteringTexture);
 
@@ -1132,6 +1143,9 @@ export function LiquidMetalBackground({ onRevealReady }: LiquidMetalBackgroundPr
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
+      if ('fonts' in document && typeof document.fonts.removeEventListener === 'function') {
+        document.fonts.removeEventListener('loadingdone', onFontsLoadingDone);
+      }
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScrollReduced);
       document.removeEventListener('visibilitychange', wake);

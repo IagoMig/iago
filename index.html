@@ -8,7 +8,22 @@
     <meta name="description" content="Projetando e construindo sistemas digitais. Interfaces, sistemas e produtos digitais construídos entre design e engenharia." />
     <style>
       html, body { background-color: #09090B; margin: 0; }
+      @font-face {
+        font-family: 'TakashiJapan';
+        src: url('/fonts/TakashiJapan.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'TakashiJapan';
+        src: url('/fonts/TakashiJapan.ttf') format('truetype');
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
     </style>
+    <link rel="preload" href="/fonts/TakashiJapan.ttf" as="font" type="font/ttf" crossorigin />
     <script>
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
@@ -31,10 +46,10 @@
       });
     </script>
     
-    <!-- Google Fonts: Inter & Clean Japanese Oriental Mincho -->
+    <!-- Google Fonts: Inter, JetBrains Mono & Japanese Oriental Mincho -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Zen+Old+Mincho:wght@400;500;600&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho:wght@400;500;700;800&family=Zen+Old+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#09090B] text-[#F4F4F5] selection:bg-zinc-200 selection:text-zinc-900">
     <div id="root"></div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ensureTakashiFont, isTakashiActiveInCanvas } from '../../utils/loadTakashiFont';
 
 const CANVAS_HEIGHT = 128;
 const FONT_SIZE = 74;
@@ -243,7 +244,7 @@ function makeTitleField(text: string, maxTexSize: number) {
   const measureCanvas = document.createElement('canvas');
   const mctx = measureCanvas.getContext('2d');
   if (!mctx) throw new Error('Canvas unavailable');
-  mctx.font = `italic ${FONT_SIZE}px "TakashiJapan", sans-serif`;
+  mctx.font = `italic 400 ${FONT_SIZE}px "TakashiJapan", sans-serif`;
   const metrics = mctx.measureText(displayText);
   const logicalWidth = Math.max(
     180,
@@ -269,7 +270,7 @@ function makeTitleField(text: string, maxTexSize: number) {
   ctx.filter = 'blur(1.2px)';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.font = `italic ${FONT_SIZE}px "TakashiJapan", sans-serif`;
+  ctx.font = `italic 400 ${FONT_SIZE}px "TakashiJapan", sans-serif`;
   ctx.strokeText(displayText, PADDING_X * 0.55, logicalHeight / 2 + 2);
   ctx.fillText(displayText, PADDING_X * 0.55, logicalHeight / 2 + 2);
 
@@ -550,13 +551,18 @@ export function SuminagashiTitle({ text, className = 'mb-12' }: SuminagashiTitle
     };
     const onRestored = () => setGeneration((g) => g + 1);
 
+    let builtWithTakashi = false;
+
     const initMesh = () => {
-      if (disposed) return;
+      if (disposed || gl.isContextLost()) return;
+      builtWithTakashi = isTakashiActiveInCanvas();
       const field = makeTitleField(text, gl.getParameter(gl.MAX_TEXTURE_SIZE));
       logicalW = field.logicalWidth;
       logicalH = field.logicalHeight;
       setAspect(logicalW / logicalH);
 
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.texImage2D(
         gl.TEXTURE_2D,
@@ -570,7 +576,10 @@ export function SuminagashiTitle({ text, className = 'mb-12' }: SuminagashiTitle
         field.pixels
       );
       gl.uniform2f(uniforms.canvasDims, logicalW, logicalH);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       ready = true;
+      canvas.dataset.ready = 'true';
       requestAnimationFrame(() => {
         if (disposed) return;
         resize();
@@ -578,10 +587,17 @@ export function SuminagashiTitle({ text, className = 'mb-12' }: SuminagashiTitle
       });
     };
 
-    Promise.race([
-      document.fonts.load(`italic ${FONT_SIZE}px "TakashiJapan"`),
-      new Promise((resolve) => setTimeout(resolve, 1500)),
-    ])
+    const onFontsLoadingDone = () => {
+      if (!builtWithTakashi && isTakashiActiveInCanvas()) {
+        initMesh();
+      }
+    };
+
+    if ('fonts' in document && typeof document.fonts.addEventListener === 'function') {
+      document.fonts.addEventListener('loadingdone', onFontsLoadingDone);
+    }
+
+    void ensureTakashiFont()
       .then(initMesh)
       .catch(initMesh);
 
@@ -594,6 +610,9 @@ export function SuminagashiTitle({ text, className = 'mb-12' }: SuminagashiTitle
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
+      if ('fonts' in document && typeof document.fonts.removeEventListener === 'function') {
+        document.fonts.removeEventListener('loadingdone', onFontsLoadingDone);
+      }
       observer.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
